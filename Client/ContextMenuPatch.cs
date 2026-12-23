@@ -24,7 +24,11 @@ internal static class ContextMenuPatch
 
     [HarmonyPatch(typeof(ItemUiContext), nameof(ItemUiContext.ShowContextMenu))]
     [HarmonyPrefix]
-    private static void BeforeShow() => _showingMenu = true;
+    private static void BeforeShow()
+    {
+        _showingMenu = true;
+        MenuButton.Reset();
+    }
 
     [HarmonyPatch(typeof(ItemUiContext), nameof(ItemUiContext.ShowContextMenu))]
     [HarmonyFinalizer]
@@ -72,10 +76,10 @@ internal static class ContextMenuPatch
         }
 
         var affordable = GetRoubles(ui) >= quote.Price;
-        var priceColor = affordable ? "#ADB8BC" : "#FF0000";
-        var caption = $"<b><color=#C6C4B2>{Texts.Title}</color> <color={priceColor}>({Texts.Price(quote.Price)})</color></b>";
+        var price = $"({Texts.Price(quote.Price)})";
+        var caption = $"{Texts.Title} {(affordable ? price : $"<color=#FF0000>{price}</color>")}";
 
-        menu.AddDynamicInteraction("MaxDurabilityRepair", caption, (Action)(() => Confirm(ui, item, quote)), null, null, null);
+        menu.AddDynamicInteraction(MenuButton.Id, caption, (Action)(() => OnClick(ui, item, quote)), MenuButton.Icon, null, null);
         if (!affordable)
         {
             menu._dynamicInteractions[caption].State =
@@ -93,8 +97,14 @@ internal static class ContextMenuPatch
     private static int CountRoubles(CompoundItem? root) =>
         root is null ? 0 : InventoryExtension.GetMoneySums(root.GetAllItems())[ECurrencyType.RUB];
 
-    private static void Confirm(ItemUiContext ui, Item item, RepairQuote quote)
+    private static void OnClick(ItemUiContext ui, Item item, RepairQuote quote)
     {
+        if (!Plugin.ShowConfirmation.Value)
+        {
+            Repair(ui, item, quote);
+            return;
+        }
+
         ui.ShowMessageWindow(
             Texts.Confirm(quote),
             (Action)(() => Repair(ui, item, quote)),

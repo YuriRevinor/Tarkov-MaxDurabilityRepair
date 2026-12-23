@@ -15,4 +15,7 @@
     <Reference Include="$(GameDir)\BepInEx\plugins\sptushonka\SPTushonka.Common.dll" Private="false" />
     <Reference Include="$(GameDir)\BepInEx\interop\*.dll" Private="false" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="menu-icon.png" LogicalName="menu-icon.png" />
+  </ItemGroup>
 </Project>
