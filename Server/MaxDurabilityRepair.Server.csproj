@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <DebugType>none</DebugType>
+    <RootNamespace>MaxDurabilityRepair.Server</RootNamespace>
+    <SptDir>$(MSBuildThisFileDirectory)..\..\..\Game\SPT_Runtime</SptDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="$(SptDir)\SPTarkov.Server.Core.dll" Private="false" />
+    <Reference Include="$(SptDir)\SPTarkov.DI.dll" Private="false" />
+    <Reference Include="$(SptDir)\SPTarkov.Common.dll" Private="false" />
+    <Reference Include="$(SptDir)\SPTarkov.Reflection.dll" Private="false" />
+    <Reference Include="$(SptDir)\0Harmony.dll" Private="false" />
+    <Reference Include="$(SptDir)\SemanticVersioning.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="config.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

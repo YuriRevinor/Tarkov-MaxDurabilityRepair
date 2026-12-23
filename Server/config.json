@@ -1,0 +1,6 @@
+{
+  // 价格 = 失去的上限点数 × 物品的基础维修费 × PriceMultiplier
+  "PriceMultiplier": 5,
+  // 近战武器、防毒面具等物品的基础维修费为 0，改用此单价
+  "FallbackRepairCost": 50
+}

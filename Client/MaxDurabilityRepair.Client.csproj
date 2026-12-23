@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <DebugType>none</DebugType>
+    <AssemblyName>MaxDurabilityRepair</AssemblyName>
+    <RootNamespace>MaxDurabilityRepair</RootNamespace>
+    <NoWarn>$(NoWarn);MSB3277;MSB3245;MSB3243</NoWarn>
+    <GameDir>$(MSBuildThisFileDirectory)..\..\..\Game</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.Core.dll;$(GameDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll;$(GameDir)\BepInEx\core\0Harmony.dll;$(GameDir)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\plugins\sptushonka\SPTushonka.Common.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\interop\*.dll" Private="false" />
+  </ItemGroup>
+</Project>
