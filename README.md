@@ -33,24 +33,15 @@
 
 本 mod 由客户端插件和服务端 mod 组成，两者需要同时安装。下文的 `<游戏目录>` 指 `EscapeFromTarkov.exe` 所在的目录，`<SPT 目录>` 指 `SPT.Server.exe` 所在的目录，均使用绝对路径。
 
-### 编译
-
-编译需要 BepInEx 生成的 interop 程序集，因此至少先启动过一次游戏。在仓库根目录中运行以下命令。
-
-```powershell
-dotnet build Client -c Release "-p:GameDir=<游戏目录>"
-dotnet build Server -c Release "-p:SptDir=<SPT 目录>"
-```
-
 ### 安装
 
-首次安装时，按以下步骤操作。
-
-1. 将 `Client/bin/Release/net10.0/MaxDurabilityRepair.dll` 复制到 `<游戏目录>/BepInEx/plugins/MaxDurabilityRepair/`。
-2. 将 `Server/bin/Release/net10.0/` 中的 `MaxDurabilityRepair.Server.dll` 和 `config.json` 复制到 `<SPT 目录>/user/mods/MaxDurabilityRepair/`。
+1. 在[发布页](https://github.com/YuriRevinor/Tarkov-MaxDurabilityRepair/releases)下载 `MaxDurabilityRepair-<版本号>.zip`。
+2. 将压缩包解压到 `<游戏目录>`，使其中的 `BepInEx` 和 `SPT_Runtime` 与现有的同名文件夹合并。
 3. 启动或重启服务端和游戏。
 
-更新时，先退出游戏和服务端，再替换两个 DLL。保留原有的 `config.json` 即可沿用设置，其中缺少的配置项采用默认值。
+`SPT.Server.exe` 不在 `<游戏目录>/SPT_Runtime` 中时，将压缩包内的 `SPT_Runtime/user` 合并到 `<SPT 目录>/user`。
+
+更新时，先退出游戏和服务端，并备份 `config.json`。解压会覆盖该文件，完成后再将备份放回，其中缺少的配置项采用默认值。
 
 ### 使用
 
@@ -102,10 +93,23 @@ dotnet build Server -c Release "-p:SptDir=<SPT 目录>"
 | 仅耐久上限 | 25 × 166 × 5 | 20,750 卢布 |
 | 耐久上限与当前耐久 | 20,750 + 40 × 166 × 3.8 | 45,982 卢布 |
 
+## 从源码编译
+
+编译需要 BepInEx 生成的 interop 程序集，因此至少先启动过一次游戏。在仓库根目录中运行以下命令。
+
+```powershell
+dotnet build Client -c Release "-p:GameDir=<游戏目录>"
+dotnet build Server -c Release "-p:SptDir=<SPT 目录>"
+```
+
+产物位于 `Client/bin/Release/net10.0/` 和 `Server/bin/Release/net10.0/`。将 `MaxDurabilityRepair.dll` 复制到 `<游戏目录>/BepInEx/plugins/MaxDurabilityRepair/`，将 `MaxDurabilityRepair.Server.dll` 和 `config.json` 复制到 `<SPT 目录>/user/mods/MaxDurabilityRepair/`。
+
 ## 限制
 
 - 仅在战局外可用。
 - 不支持多选批量修复。
+
+各版本的变化见[更新日志](changelog/zh-CN.md)。
 
 ## 许可证
 
