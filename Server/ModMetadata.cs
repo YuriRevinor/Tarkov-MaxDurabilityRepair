@@ -6,7 +6,7 @@ namespace MaxDurabilityRepair.Server;
 
 public record ModMetadata : IModMetadata
 {
-    public string ModGuid { get; init; } = "local.maxdurabilityrepair";
+    public string ModGuid { get; init; } = "com.yurir.maxdurabilityrepair";
     public string Name { get; init; } = "MaxDurabilityRepair";
     public string Author { get; init; } = "local";
     public List<string>? Contributors { get; init; } = null;

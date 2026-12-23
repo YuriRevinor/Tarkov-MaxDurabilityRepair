@@ -60,7 +60,7 @@ The client settings control the confirmation dialog. The server settings control
 
 ### Client settings
 
-The file is `<game folder>/BepInEx/config/local.maxdurabilityrepair.cfg`. It is created the first time the game starts with the mod installed. Restart the game after changing it.
+The file is `<game folder>/BepInEx/config/com.yurir.maxdurabilityrepair.cfg`. It is created the first time the game starts with the mod installed. Restart the game after changing it.
 
 | Setting | Description | Default |
 | --- | --- | --- |

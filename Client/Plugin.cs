@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace MaxDurabilityRepair;
 
-[BepInPlugin("local.maxdurabilityrepair", "MaxDurabilityRepair", "1.0.0")]
+[BepInPlugin("com.yurir.maxdurabilityrepair", "MaxDurabilityRepair", "1.0.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger { get; private set; } = null!;
@@ -18,7 +18,7 @@ public class Plugin : BasePlugin
         Logger = Log;
         ShowConfirmation = Config.Bind("General", "ShowConfirmation", false,
             "Ask for confirmation before repairing. When off, clicking the option pays and repairs immediately.");
-        var harmony = new Harmony("local.maxdurabilityrepair");
+        var harmony = new Harmony("com.yurir.maxdurabilityrepair");
         harmony.PatchAll(typeof(ContextMenuPatch));
         try
         {

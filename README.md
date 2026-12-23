@@ -60,7 +60,7 @@
 
 ### 客户端配置
 
-配置文件为 `<游戏目录>/BepInEx/config/local.maxdurabilityrepair.cfg`，安装后首次启动游戏时生成。修改后需要重启游戏。
+配置文件为 `<游戏目录>/BepInEx/config/com.yurir.maxdurabilityrepair.cfg`，安装后首次启动游戏时生成。修改后需要重启游戏。
 
 | 配置项 | 含义 | 默认值 |
 | --- | --- | --- |
