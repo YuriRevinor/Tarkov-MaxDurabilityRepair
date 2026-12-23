@@ -82,20 +82,20 @@ public class MaxDurabilityService
         var root = inventory?.FirstOrDefault(item => item.Id == target.Id);
         if (inventory is null || root is null)
         {
-            return Fail(output, "未找到要修复的物品");
+            return Fail(output, RepairErrors.ItemNotFound);
         }
 
         var worn = WithSlottedParts(root, inventory).Where(item => GetLoss(item) >= MinLoss).ToList();
         if (worn.Count == 0)
         {
-            return Fail(output, "该物品的耐久上限没有损失");
+            return Fail(output, RepairErrors.NothingToRepair);
         }
 
         // Count 是客户端向玩家展示的价格。实际价格更高时拒绝，避免多扣。
         var price = Math.Round(worn.Sum(item => GetLoss(item) * GetUnitPrice(item)));
         if (target.Count is not { } shown || price > shown * 1.001 + 2)
         {
-            return Fail(output, "价格已变化，请重新打开右键菜单");
+            return Fail(output, RepairErrors.PriceChanged);
         }
 
         if (price > 0)

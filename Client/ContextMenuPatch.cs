@@ -73,7 +73,7 @@ internal static class ContextMenuPatch
 
         var affordable = GetRoubles(ui) >= quote.Price;
         var priceColor = affordable ? "#ADB8BC" : "#FF0000";
-        var caption = $"<b><color=#C6C4B2>修复耐久上限</color> <color={priceColor}>({quote.Price:N0} ₽)</color></b>";
+        var caption = $"<b><color=#C6C4B2>{Texts.Title}</color> <color={priceColor}>({Texts.Price(quote.Price)})</color></b>";
 
         menu.AddDynamicInteraction("MaxDurabilityRepair", caption, (Action)(() => Confirm(ui, item, quote)), null, null, null);
         if (!affordable)
@@ -96,10 +96,10 @@ internal static class ContextMenuPatch
     private static void Confirm(ItemUiContext ui, Item item, RepairQuote quote)
     {
         ui.ShowMessageWindow(
-            $"恢复 {quote.Loss:0.#} 点耐久上限，花费 {quote.Price:N0} ₽。\n当前耐久不变。",
+            Texts.Confirm(quote),
             (Action)(() => Repair(ui, item, quote)),
             (Action)(() => { }),
-            "修复耐久上限",
+            Texts.Title,
             0f,
             false,
             TextAlignmentOptions.Center);
@@ -121,11 +121,11 @@ internal static class ContextMenuPatch
             {
                 item.RaiseRefreshEvent(true, true);
                 Singleton<GUISounds>.Instance.PlayUISound(EUISoundType.RepairComplete);
-                NotificationManager.DisplayMessageNotification($"已恢复 {quote.Loss:0.#} 点耐久上限");
+                NotificationManager.DisplayMessageNotification(Texts.Succeeded(quote));
             }
             else
             {
-                NotificationManager.DisplayWarningNotification($"修复耐久上限失败：{result.Error}");
+                NotificationManager.DisplayWarningNotification(Texts.Failed(result.Error));
             }
         }
         catch (Exception e)
