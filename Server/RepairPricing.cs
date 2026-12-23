@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace MaxDurabilityRepair.Server;
 
-/// <summary>定价参数，同时通过路由提供给客户端，用于显示价格。</summary>
+/// <summary>config.json 中的参数。</summary>
 public record RepairPricing
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -15,6 +15,12 @@ public record RepairPricing
     public double PriceMultiplier { get; init; } = 5;
 
     public double FallbackRepairCost { get; init; } = 50;
+
+    /// <summary>恢复上限时，一并把当前耐久修满，另按原版商人修理定价收费。</summary>
+    public bool RepairDurability { get; init; }
+
+    /// <summary>免费修复，忽略其他定价参数。</summary>
+    public bool Free { get; init; }
 
     /// <summary>读取并校验配置，文件缺失、格式错误或取值无效时抛出异常。</summary>
     public static RepairPricing Load(string path)
@@ -30,3 +36,11 @@ public record RepairPricing
         return pricing;
     }
 }
+
+/// <summary>提供给客户端用于显示价格的参数。DurabilityRate 为每点耐久相对基础维修费的倍率。</summary>
+public record ClientPricing(
+    double PriceMultiplier,
+    double FallbackRepairCost,
+    bool RepairDurability,
+    double DurabilityRate,
+    bool Free);

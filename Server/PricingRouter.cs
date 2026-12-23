@@ -12,5 +12,5 @@ public class PricingRouter(JsonUtil jsonUtil, MaxDurabilityService service)
             new RouteAction(
                 "/maxdurabilityrepair/pricing",
                 (url, info, sessionId, output, cancellationToken) =>
-                    ValueTask.FromResult<object>(System.Text.Json.JsonSerializer.Serialize(service.Pricing))),
+                    ValueTask.FromResult<object>(System.Text.Json.JsonSerializer.Serialize(service.GetClientPricing(sessionId)))),
         ]);

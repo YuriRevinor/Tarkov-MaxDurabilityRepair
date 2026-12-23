@@ -16,23 +16,33 @@ internal static class Texts
 
     private static bool IsChinese => LocalizationManager.Instance?.Culture == "ch";
 
-    public static string Title => IsChinese ? "修复耐久上限" : "Repair max durability";
+    public static string Title(RepairQuote quote) => (IsChinese, quote.Damage > 0) switch
+    {
+        (true, true) => "修复耐久与上限",
+        (true, false) => "修复耐久上限",
+        (false, true) => "Repair durability and max",
+        (false, false) => "Repair max durability",
+    };
 
-    public static string Price(int price) => price.ToString("N0", CultureInfo.InvariantCulture) + " ₽";
+    public static string Price(int price) => price > 0
+        ? price.ToString("N0", CultureInfo.InvariantCulture) + " ₽"
+        : IsChinese ? "免费" : "Free";
 
     public static string Confirm(RepairQuote quote) => IsChinese
-        ? $"恢复 {Points(quote)} 点耐久上限，花费 {Price(quote.Price)}。\n当前耐久不变。"
-        : $"Restore {Points(quote)} max durability for {Price(quote.Price)}.\nCurrent durability will not change.";
+        ? $"恢复 {Points(quote.Loss)} 点耐久上限，{(quote.Damage > 0 ? $"修复 {Points(quote.Damage)} 点耐久，" : "")}费用：{Price(quote.Price)}。"
+            + (quote.Damage > 0 ? "" : "\n当前耐久不变。")
+        : $"Restore {Points(quote.Loss)} max durability{(quote.Damage > 0 ? $" and repair {Points(quote.Damage)} durability" : "")}. Cost: {Price(quote.Price)}."
+            + (quote.Damage > 0 ? "" : "\nCurrent durability will not change.");
 
     public static string Succeeded(RepairQuote quote) => IsChinese
-        ? $"已恢复 {Points(quote)} 点耐久上限"
-        : $"Restored {Points(quote)} max durability";
+        ? $"已恢复 {Points(quote.Loss)} 点耐久上限{(quote.Damage > 0 ? $"，修复 {Points(quote.Damage)} 点耐久" : "")}"
+        : $"Restored {Points(quote.Loss)} max durability{(quote.Damage > 0 ? $" and {Points(quote.Damage)} durability" : "")}";
 
     public static string Failed(string? error) => IsChinese
         ? $"修复耐久上限失败：{Translate(error)}"
         : $"Failed to repair max durability: {error}";
 
-    private static string Points(RepairQuote quote) => quote.Loss.ToString("0.#", CultureInfo.InvariantCulture);
+    private static string Points(double points) => points.ToString("0.#", CultureInfo.InvariantCulture);
 
     private static string? Translate(string? error)
     {

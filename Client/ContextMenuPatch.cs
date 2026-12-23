@@ -76,8 +76,12 @@ internal static class ContextMenuPatch
         }
 
         var affordable = GetRoubles(ui) >= quote.Price;
-        var price = $"({Texts.Price(quote.Price)})";
-        var caption = $"{Texts.Title} {(affordable ? price : $"<color=#FF0000>{price}</color>")}";
+        var caption = Texts.Title(quote);
+        if (quote.Price > 0)
+        {
+            var price = $"({Texts.Price(quote.Price)})";
+            caption += affordable ? $" {price}" : $" <color=#FF0000>{price}</color>";
+        }
 
         menu.AddDynamicInteraction(MenuButton.Id, caption, (Action)(() => OnClick(ui, item, quote)), MenuButton.Icon, null, null);
         if (!affordable)
@@ -109,7 +113,7 @@ internal static class ContextMenuPatch
             Texts.Confirm(quote),
             (Action)(() => Repair(ui, item, quote)),
             (Action)(() => { }),
-            Texts.Title,
+            Texts.Title(quote),
             0f,
             false,
             TextAlignmentOptions.Center);

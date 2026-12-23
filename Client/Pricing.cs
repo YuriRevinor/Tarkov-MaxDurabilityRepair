@@ -4,7 +4,12 @@ using SPTushonka.Common.Http;
 namespace MaxDurabilityRepair;
 
 /// <summary>服务端的定价参数。</summary>
-internal sealed record Pricing(double PriceMultiplier, double FallbackRepairCost)
+internal sealed record Pricing(
+    double PriceMultiplier,
+    double FallbackRepairCost,
+    bool RepairDurability,
+    double DurabilityRate,
+    bool Free)
 {
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(30);
 
@@ -35,5 +40,7 @@ internal sealed record Pricing(double PriceMultiplier, double FallbackRepairCost
         }
     }
 
-    public double UnitPrice(int repairCost) => (repairCost > 0 ? repairCost : FallbackRepairCost) * PriceMultiplier;
+    /// <summary>计价方式须与服务端 MaxDurabilityService 一致。</summary>
+    public double Price(int repairCost, double loss, double damage) =>
+        Free ? 0 : (repairCost > 0 ? repairCost : FallbackRepairCost) * (loss * PriceMultiplier + damage * DurabilityRate);
 }

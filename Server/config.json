@@ -1,6 +1,10 @@
 {
-  // 价格 = 失去的上限点数 × 物品的基础维修费 × PriceMultiplier
+  // Price = lost maximum durability x the item's base repair cost x PriceMultiplier
   "PriceMultiplier": 5,
-  // 近战武器、防毒面具等物品的基础维修费为 0，改用此单价
-  "FallbackRepairCost": 50
+  // Used instead of the base repair cost when it is 0, e.g. for melee weapons and gas masks
+  "FallbackRepairCost": 50,
+  // Also fully repair current durability when restoring the maximum, charged in addition at Prapor's regular repair price
+  "RepairDurability": false,
+  // Repair for free, both maximum and current durability
+  "Free": false
 }
