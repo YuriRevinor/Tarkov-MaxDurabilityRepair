@@ -10,7 +10,7 @@ public record ModMetadata : IModMetadata
     public string Name { get; init; } = "MaxDurabilityRepair";
     public string Author { get; init; } = "local";
     public List<string>? Contributors { get; init; } = null;
-    public Version Version { get; init; } = new("1.0.0");
+    public Version Version { get; init; } = new("1.0.1");
     public Range SptVersion { get; init; } = new("~5.0.0");
     public bool HasPrepatcher { get; init; } = false;
     public List<string>? Incompatibilities { get; init; } = null;

@@ -4,7 +4,7 @@ This page lists the changes in each version of MaxDurabilityRepair.
 
 [简体中文](zh-CN.md) | English
 
-## Unreleased
+## 1.0.1 - 2026-12-24
 
 ### Improvements
 

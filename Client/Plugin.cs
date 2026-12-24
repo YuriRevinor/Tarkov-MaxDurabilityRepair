@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace MaxDurabilityRepair;
 
-[BepInPlugin("com.yurir.maxdurabilityrepair", "MaxDurabilityRepair", "1.0.0")]
+[BepInPlugin("com.yurir.maxdurabilityrepair", "MaxDurabilityRepair", "1.0.1")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger { get; private set; } = null!;
