@@ -3,7 +3,7 @@
   "PriceMultiplier": 5,
   // Used instead of the base repair cost when it is 0, e.g. for melee weapons and gas masks
   "FallbackRepairCost": 50,
-  // Also fully repair current durability when restoring the maximum, charged in addition at Prapor's regular repair price
+  // Also fully repair current durability, even when no maximum has been lost, charged at Prapor's regular repair price
   "RepairDurability": false,
   // Repair for free, both maximum and current durability
   "Free": false

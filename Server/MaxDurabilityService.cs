@@ -19,7 +19,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace MaxDurabilityRepair.Server;
 
-/// <summary>计算价格、扣除卢布，并把物品及其插槽内部件的耐久上限恢复到模板值。</summary>
+/// <summary>计算价格、扣除卢布，并把物品及其插槽内部件的耐久上限恢复到模板值，按配置修满当前耐久。</summary>
 [Injectable(InjectionType.Singleton)]
 public class MaxDurabilityService
 {
@@ -109,13 +109,13 @@ public class MaxDurabilityService
 
         var parts = WithSlottedParts(root, inventory).Where(item => item.Upd?.Repairable is not null).ToList();
         var worn = parts.Where(item => GetLoss(item) >= MinLoss).ToList();
-        if (worn.Count == 0)
+        var damaged = Pricing.RepairDurability ? parts.Where(item => GetDamage(item) >= MinLoss).ToList() : [];
+        if (worn.Count == 0 && damaged.Count == 0)
         {
             return Fail(output, RepairErrors.NothingToRepair);
         }
 
         // Count 是客户端向玩家展示的价格。实际价格更高时拒绝，避免多扣。
-        var damaged = Pricing.RepairDurability ? parts.Where(item => GetDamage(item) >= MinLoss).ToList() : [];
         var price = Pricing.Free
             ? 0
             : Math.Round(

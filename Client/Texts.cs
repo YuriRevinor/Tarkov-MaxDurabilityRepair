@@ -10,18 +10,17 @@ internal static class Texts
     private static readonly Dictionary<string, string> ChineseErrors = new()
     {
         ["Item to repair was not found"] = "未找到要修复的物品",
-        ["This item has not lost any maximum durability"] = "该物品的耐久上限没有损失",
+        ["This item does not need to be repaired"] = "该物品无需修复",
         ["The price has changed, please reopen the context menu"] = "价格已变化，请重新打开右键菜单",
     };
 
     private static bool IsChinese => LocalizationManager.Instance?.Culture == "ch";
 
-    public static string Title(RepairQuote quote) => (IsChinese, quote.Damage > 0) switch
+    public static string Title(RepairQuote quote) => (quote.Loss > 0, quote.Damage > 0) switch
     {
-        (true, true) => "修复耐久与上限",
-        (true, false) => "修复耐久上限",
-        (false, true) => "Repair durability and max",
-        (false, false) => "Repair max durability",
+        (true, true) => IsChinese ? "修复耐久与上限" : "Repair durability and max",
+        (false, true) => IsChinese ? "修复耐久" : "Repair durability",
+        _ => IsChinese ? "修复耐久上限" : "Repair max durability",
     };
 
     public static string Price(int price) => price > 0
@@ -29,18 +28,35 @@ internal static class Texts
         : IsChinese ? "免费" : "Free";
 
     public static string Confirm(RepairQuote quote) => IsChinese
-        ? $"恢复 {Points(quote.Loss)} 点耐久上限，{(quote.Damage > 0 ? $"修复 {Points(quote.Damage)} 点耐久，" : "")}费用：{Price(quote.Price)}。"
+        ? $"{Summary(quote, "恢复", "修复")}，费用：{Price(quote.Price)}。"
             + (quote.Damage > 0 ? "" : "\n当前耐久不变。")
-        : $"Restore {Points(quote.Loss)} max durability{(quote.Damage > 0 ? $" and repair {Points(quote.Damage)} durability" : "")}. Cost: {Price(quote.Price)}."
+        : $"{Summary(quote, "Restore", "Repair")}. Cost: {Price(quote.Price)}."
             + (quote.Damage > 0 ? "" : "\nCurrent durability will not change.");
 
     public static string Succeeded(RepairQuote quote) => IsChinese
-        ? $"已恢复 {Points(quote.Loss)} 点耐久上限{(quote.Damage > 0 ? $"，修复 {Points(quote.Damage)} 点耐久" : "")}"
-        : $"Restored {Points(quote.Loss)} max durability{(quote.Damage > 0 ? $" and {Points(quote.Damage)} durability" : "")}";
+        ? Summary(quote, "已恢复", "已修复")
+        : Summary(quote, "Restored", "Repaired");
 
     public static string Failed(string? error) => IsChinese
-        ? $"修复耐久上限失败：{Translate(error)}"
-        : $"Failed to repair max durability: {error}";
+        ? $"修复失败：{Translate(error)}"
+        : $"Repair failed: {error}";
+
+    /// <summary>只列出实际修复的部分，上限与当前耐久都有时合并为一句。</summary>
+    private static string Summary(RepairQuote quote, string restore, string repair)
+    {
+        var parts = new List<string>();
+        if (quote.Loss > 0)
+        {
+            parts.Add(IsChinese ? $"{restore} {Points(quote.Loss)} 点耐久上限" : $"{restore} {Points(quote.Loss)} max durability");
+        }
+
+        if (quote.Damage > 0)
+        {
+            parts.Add(IsChinese ? $"{repair} {Points(quote.Damage)} 点耐久" : $"{repair} {Points(quote.Damage)} durability");
+        }
+
+        return string.Join(IsChinese ? "，" : ", ", parts);
+    }
 
     private static string Points(double points) => points.ToString("0.#", CultureInfo.InvariantCulture);
 

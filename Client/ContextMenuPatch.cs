@@ -144,7 +144,7 @@ internal static class ContextMenuPatch
         }
         catch (Exception e)
         {
-            Plugin.Logger.LogError($"修复耐久上限失败：{e}");
+            Plugin.Logger.LogError($"修复失败：{e}");
         }
         finally
         {

@@ -16,7 +16,7 @@ public record RepairPricing
 
     public double FallbackRepairCost { get; init; } = 50;
 
-    /// <summary>恢复上限时，一并把当前耐久修满，另按原版商人修理定价收费。</summary>
+    /// <summary>同时把当前耐久修满，上限没有损失时也可修复，另按原版商人修理定价收费。</summary>
     public bool RepairDurability { get; init; }
 
     /// <summary>免费修复，忽略其他定价参数。</summary>

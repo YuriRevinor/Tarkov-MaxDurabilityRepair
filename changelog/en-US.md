@@ -4,6 +4,12 @@ This page lists the changes in each version of MaxDurabilityRepair.
 
 [简体中文](zh-CN.md) | English
 
+## Unreleased
+
+### Improvements
+
+- **Current durability on its own**: With `RepairDurability` on, items that have not lost any maximum durability can also have their current durability fully repaired, without reducing the maximum. The option is then named **Repair durability**.
+
 ## 1.0.0 - 2026-12-23
 
 First release, for SPT 5.0.x and game client 1.3.5.1.48982.

@@ -11,7 +11,7 @@ internal sealed record RepairQuote(double Loss, double Damage, int Price)
     /// <summary>小于此值的差异视为浮点误差。须与服务端一致。</summary>
     private const double MinLoss = 0.01;
 
-    /// <summary>耐久上限没有损失时返回 null。</summary>
+    /// <summary>没有需要修复的内容时返回 null。</summary>
     public static RepairQuote? Create(Item root, Pricing pricing)
     {
         double loss = 0;
@@ -33,7 +33,7 @@ internal sealed record RepairQuote(double Loss, double Damage, int Price)
             price += pricing.Price(item.Template.RepairCost, itemLoss, itemDamage);
         }
 
-        return loss > 0 ? new RepairQuote(loss, damage, (int)Math.Min(Math.Round(price), int.MaxValue)) : null;
+        return loss > 0 || damage > 0 ? new RepairQuote(loss, damage, (int)Math.Min(Math.Round(price), int.MaxValue)) : null;
     }
 
     private static double IgnoreError(double difference) => difference >= MinLoss ? difference : 0;

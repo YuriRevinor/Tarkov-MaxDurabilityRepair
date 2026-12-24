@@ -50,7 +50,7 @@ To update, exit the game and the server first, and back up `config.json`. Extrac
 
 Outside a raid, right-click an item you own and select **Repair max durability**.
 
-- The option is hidden when no maximum durability has been lost.
+- The option is hidden when no maximum durability has been lost. With `RepairDurability` on, it also appears when only current durability has been lost.
 - When you do not have enough roubles, the price is shown in red and the option is disabled.
 - For items without a **Repair** option, it sits above **Insure**.
 
@@ -74,10 +74,10 @@ The file is `<SPT folder>/user/mods/MaxDurabilityRepair/config.json`. Restart th
 | --- | --- | --- |
 | `PriceMultiplier` | Price multiplier for restoring maximum durability | `5` |
 | `FallbackRepairCost` | Unit price for items whose base repair cost is 0, such as melee weapons and gas masks | `50` |
-| `RepairDurability` | Also fully repair current durability when restoring the maximum, for an additional charge | `false` |
+| `RepairDurability` | Also fully repair current durability, even when no maximum has been lost, for an additional charge | `false` |
 | `Free` | Repair for free and ignore the price settings | `false` |
 
-With `RepairDurability` on, items that need current durability repaired show **Repair durability and max**. Items that have not lost any maximum durability still use the regular repair.
+With `RepairDurability` on, items that have lost both maximum and current durability show **Repair durability and max**, and items that have lost only current durability show **Repair durability**. This repair does not reduce maximum durability.
 
 ### Pricing
 
